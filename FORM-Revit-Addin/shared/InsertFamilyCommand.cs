@@ -14,4 +14,24 @@ namespace FORM.Revit
             return Result.Succeeded;
         }
     }
+
+    [Transaction(TransactionMode.Manual)]
+    public class EditObjectCommand : IExternalCommand
+    {
+        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        {
+            UIDocument uiDoc = commandData.Application.ActiveUIDocument;
+            FORMExternalEventHandler handler = FORMConfiguratorPane.SharedHandler;
+            if (uiDoc == null || uiDoc.Document.IsFamilyDocument || handler == null)
+            {
+                message = "Abre un proyecto antes de modificar un objeto.";
+                return Result.Failed;
+            }
+
+            try { handler.BeginEdit(uiDoc); }
+            catch (Autodesk.Revit.Exceptions.OperationCanceledException) { return Result.Cancelled; }
+            commandData.Application.GetDockablePane(FORMApplication.ConfiguratorPaneId).Show();
+            return Result.Succeeded;
+        }
+    }
 }

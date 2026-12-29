@@ -2,7 +2,29 @@
 
 FORM v0.2 adds a dockable right-side configurator panel hosted in Microsoft WebView2. The HTML, CSS and JavaScript live together in `frontend/`; Revit builds package those same files with each add-in build. A browser application can serve this directory as its static frontend.
 
-The ribbon button is **Configurador de familias**. In Revit, it opens the panel. The panel's **Seleccionar familia** action opens the existing local RFA picker, loads the family into the active project, and enters Revit placement mode. Multiple placements remain available until Esc.
+The ribbon button is **Configurador de familias**. In Revit, it opens the panel. The panel's **Aplicar y colocar** action downloads the published family if the active project does not have it yet, loads it, and enters Revit placement mode. Multiple placements remain available until Esc.
+
+## Family library
+
+- `form.config.json` sets `catalogLocation`: an https address or a local/synced folder path to `catalogo.json`. Environment variables such as `%USERPROFILE%` work. To move the library, change that line; an installed add-in has its own copy in its `FORM` folder.
+- Downloads are checked against the catalog's SHA-256 and kept in `%LOCALAPPDATA%\FORM\Familias`. Without a connection, FORM uses the last download.
+- **Actualización disponible** turns on, in light orange, only when the library has a newer version than the active project. It loads that version, which can change modules already placed and discards changes made to the family in the project. FORM saves the loaded version inside the project; a family loaded before this existed counts as 0.1.0.
+
+To publish a version, add it to a local clone or folder of the library, then commit and push it (or let OneDrive sync it):
+
+```powershell
+.\scripts\Add-FamilyToLibrary.ps1 -FamilyPath "D:\Familias\CWK_Kitchen_Module_RVT24.rfa" -Category CWK-Casework -Version 1.0.0 -LibraryDir "D:\FORM-Familias"
+```
+
+Files are stored as `<category>/<family>/<version>/<family>.rfa`, using the 011h BIM Library category names. Keep the family's file name in every version: Revit identifies families by it.
+
+## Modify a placed module
+
+Select a module and use **Modificar objeto** in the ribbon or **Modificar** in the panel; without a selection, FORM asks for one. The panel opens with its values, and **Actualizar** moves only that object to the type for the new values. Modules nested in another family cannot be edited this way.
+
+## Family types
+
+Each combination of dimensions and door gets its own family type, named like the family's own types in millimetres, width x length x height: `COC_MuebleCocina-PuertaIzquierda_600x600x800mm`. If the type exists it is reused without changes; if not, it is created. FORM stops with a message when an existing type does not have the values its name says.
 
 ## Compatibility
 
@@ -44,6 +66,14 @@ dotnet build .\src\FORM.Revit2026\FORM.Revit2026.Net10.csproj -c Release -p:Revi
 
 Only build the .NET 10 project for Revit 2026.5. Both 2026 projects share the Revit 2026 API directory but produce separate artifact folders.
 
+## Preview the panel without Revit
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\Preview-Frontend.ps1
+```
+
+Open http://localhost:8741/. Revit's answers are simulated and the page reloads when a file in `frontend/` changes.
+
 ## Install for your Windows user
 
 Close Revit first. After building, run one command for each installed version:
@@ -60,7 +90,7 @@ The installer copies the add-in build output, WebView2 SDK assemblies, and the s
 
 WebView2 sends the `insert-family` action through `CoreWebView2.WebMessageReceived`. The handler raises a Revit `ExternalEvent`; all Revit document and family operations run inside that API callback. The frontend itself does not call Autodesk APIs.
 
-The docked pane requests 400 px width and sets a 400 px minimum. Revit exposes a minimum width for docked panes and persists a user's later layout, so the exact first-session width should be verified in each supported Revit release and display scaling setup.
+The docked pane sets a 720 px minimum so that the drawing and the form fit side by side; below 600 px the page stacks them. Revit exposes a minimum width for docked panes and persists a user's later layout, so the exact first-session width should be verified in each supported Revit release and display scaling setup.
 
 ## Uninstall
 
