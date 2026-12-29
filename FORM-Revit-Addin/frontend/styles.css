@@ -1,0 +1,69 @@
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #17231f;
+  background: #f5f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 92% 3%, rgba(196, 224, 207, .47), transparent 34%), #f5f7f5;
+}
+.shell { width: min(100% - 32px, 760px); margin: 0 auto; padding: 22px 0 18px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 19px; border-bottom: 1px solid #dfe6e0; }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: #153c2a; font-size: 15px; font-weight: 750; letter-spacing: .13em; text-decoration: none; }
+.brand-mark { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 8px; color: white; background: #21744a; font-size: 15px; letter-spacing: -.05em; }
+.environment, .eyebrow, footer { color: #6b7970; font-size: 9px; font-weight: 700; letter-spacing: .11em; }
+.environment { padding: 6px 9px; border: 1px solid #dce5de; border-radius: 999px; background: rgba(255,255,255,.55); }
+.intro { padding: 22px 0 17px; }
+.eyebrow { margin: 0 0 7px; }
+h1 { margin: 0; font-size: clamp(22px, 5vw, 29px); font-weight: 650; letter-spacing: -.045em; line-height: 1.14; }
+.description { margin: 9px 0 0; color: #68766d; font-size: 12px; line-height: 1.5; }
+.product-card, .config-card { border: 1px solid #e1e8e2; border-radius: 12px; background: rgba(255,255,255,.9); box-shadow: 0 8px 26px rgba(27, 55, 39, .04); }
+.product-card { display: grid; grid-template-columns: 42px minmax(0, 1fr) 34px; gap: 11px; align-items: center; padding: 13px; }
+.card-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 11px; color: #28774e; background: #eaf4ed; }
+.card-icon svg { width: 24px; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.product-copy .eyebrow { margin: 0 0 4px; color: #78867d; font-size: 8px; }
+.product-copy h2 { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: -.02em; }
+.product-copy > p:last-child { margin: 4px 0 0; color: #77837b; font-size: 9px; overflow-wrap: anywhere; }
+.icon-button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid #e2e8e3; border-radius: 8px; color: #496255; background: white; cursor: pointer; }
+.icon-button:hover { color: #185f39; background: #eef6f0; }
+.icon-button:focus-visible, .primary-button:focus-visible { outline: 3px solid #9cc9aa; outline-offset: 2px; }
+.icon-button svg { width: 17px; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.config-card { margin-top: 12px; padding: 15px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 15px; }
+.section-heading .eyebrow { margin: 0 0 4px; color: #78867d; font-size: 8px; }
+.section-heading h2 { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: -.02em; }
+.type-badge { padding: 5px 7px; border-radius: 999px; color: #286744; background: #eaf4ed; font-size: 8px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 8px; align-items: center; margin: 9px 0; color: #39483e; font-size: 11px; }
+.field > span:first-child { display: grid; gap: 2px; }
+code { color: #849087; font-family: Consolas, monospace; font-size: 8px; font-weight: 400; }
+.input-wrap { display: flex; height: 32px; align-items: center; border: 1px solid #dbe3dc; border-radius: 7px; background: #fff; }
+.input-wrap:focus-within { border-color: #5d9c72; box-shadow: 0 0 0 2px rgba(47, 126, 78, .1); }
+.input-wrap input { width: 100%; min-width: 0; height: 100%; padding: 0 6px 0 9px; border: 0; outline: 0; color: #21362a; background: transparent; font: inherit; font-size: 12px; }
+.input-wrap small { padding-right: 8px; color: #7a887f; font-size: 10px; }
+.divider { height: 1px; margin: 15px 0 12px; background: #edf0ed; }
+.field-label { margin: 0 0 4px; color: #516057; font-size: 10px; font-weight: 650; }
+.toggle-row { position: relative; display: flex; min-height: 34px; align-items: center; justify-content: space-between; gap: 8px; color: #39483e; font-size: 11px; cursor: pointer; }
+.toggle-row input { position: absolute; right: 0; width: 34px; height: 20px; margin: 0; opacity: 0; cursor: pointer; }
+.toggle { position: relative; flex: 0 0 34px; width: 34px; height: 20px; border-radius: 999px; background: #cbd4cd; transition: background .15s ease; }
+.toggle::after { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(0,0,0,.18); content: ""; transition: transform .15s ease; }
+.toggle-row input:checked + .toggle { background: #2b8150; }
+.toggle-row input:checked + .toggle::after { transform: translateX(14px); }
+.toggle-row input:focus-visible + .toggle { outline: 3px solid #9cc9aa; outline-offset: 2px; }
+.prototype-note { margin: 12px 0; color: #748077; font-size: 9px; line-height: 1.45; }
+.prototype-note strong { color: #46564b; font-weight: 650; }
+.primary-button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 39px; padding: 0 12px; border: 0; border-radius: 8px; color: #fff; background: #23774b; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+.primary-button:hover { background: #195f3a; }
+.primary-button:active { transform: translateY(1px); }
+.primary-button:disabled { background: #8aa995; cursor: wait; }
+.primary-button svg { width: 17px; stroke: currentColor; stroke-width: 1.7; }
+.update-button { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-top: 10px; padding: 9px 11px; border: 1px dashed #d8e0d9; border-radius: 8px; color: #9aa39c; background: transparent; font: inherit; font-size: 10px; font-weight: 600; text-align: left; }
+.update-button span { font-size: 8px; font-weight: 400; }
+.status-card { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; padding: 10px 11px; border: 1px solid #e4e9e5; border-radius: 9px; background: rgba(255,255,255,.55); }
+.status-dot { flex: 0 0 auto; width: 6px; height: 6px; margin-top: 4px; border-radius: 50%; background: #3a9863; }
+.status-card p { margin: 0; color: #627067; font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
+footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 17px; padding: 0 2px; font-size: 8px; letter-spacing: .07em; }

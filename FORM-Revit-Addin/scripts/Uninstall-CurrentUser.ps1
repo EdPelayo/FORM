@@ -4,6 +4,16 @@ param(
     [string]$Version
 )
 $installDir = Join-Path $env:APPDATA "Autodesk\Revit\Addins\$Version"
-Remove-Item (Join-Path $installDir 'FORM.addin') -Force -ErrorAction SilentlyContinue
-Remove-Item (Join-Path $installDir 'FORM') -Recurse -Force -ErrorAction SilentlyContinue
+$manifest = Join-Path $installDir 'FORM.addin'
+if (Test-Path $manifest) {
+    try {
+        $xml = [xml](Get-Content -Raw -LiteralPath $manifest)
+        $assembly = [string]$xml.RevitAddIns.AddIn.Assembly
+        if ($assembly) {
+            Remove-Item -LiteralPath (Split-Path -Parent $assembly) -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    } catch { }
+}
+Remove-Item -LiteralPath $manifest -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath (Join-Path $installDir 'FORM') -Recurse -Force -ErrorAction SilentlyContinue
 Write-Host "FORM removed for Revit $Version."

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FORM | Configurador de familias</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FORM inicio"><span class="brand-mark" aria-hidden="true">F</span><span>FORM</span></a>
+      <span class="environment">REVIT</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">BIBLIOTECA BIM · CASEWORK</p>
+      <h1>Configurador de familias</h1>
+      <p class="description">Selecciona un módulo y ajusta sus dimensiones y puertas antes de colocarlo.</p>
+    </section>
+
+    <section class="product-card" aria-labelledby="product-title">
+      <div class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 8h17v12h-17zM3.5 12h17M8 8v12m8-12v12M3.5 5.5h17V8h-17z"/></svg>
+      </div>
+      <div class="product-copy">
+        <p class="eyebrow">FAMILIA · RVT 2024</p>
+        <h2 id="product-title">Módulo de cocina</h2>
+        <p>CWK_Kitchen_Module_RVT24</p>
+      </div>
+      <button id="modify-family-button" class="icon-button" type="button" title="Abrir la copia de trabajo en el editor de familias" aria-label="Modificar familia">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.8 3.2 4 4M3 17l3.2-.7L16.6 5.9a1.7 1.7 0 0 0-2.4-2.4L3.8 13.9 3 17Z"/></svg>
+      </button>
+    </section>
+
+    <form id="configuration-form" class="config-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONFIGURACIÓN</p>
+          <h2>Dimensiones y puertas</h2>
+        </div>
+        <span class="type-badge">NUEVO TIPO</span>
+      </div>
+
+      <label class="field">
+        <span>Altura <code>FA_Height_m</code></span>
+        <span class="input-wrap"><input name="height" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required><small>m</small></span>
+      </label>
+      <label class="field">
+        <span>Longitud <code>FA_Length_m</code></span>
+        <span class="input-wrap"><input name="length" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required><small>m</small></span>
+      </label>
+      <label class="field">
+        <span>Ancho <code>FA_Width_m</code></span>
+        <span class="input-wrap"><input name="width" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required><small>m</small></span>
+      </label>
+
+      <div class="divider"></div>
+      <p class="field-label">Puertas</p>
+      <label class="toggle-row">
+        <span>Puerta izquierda <code>FA_Door_Left</code></span>
+        <input name="doorLeft" type="checkbox"><span class="toggle" aria-hidden="true"></span>
+      </label>
+      <label class="toggle-row">
+        <span>Puerta derecha <code>FA_Door_Rigth</code></span>
+        <input name="doorRight" type="checkbox"><span class="toggle" aria-hidden="true"></span>
+      </label>
+
+      <p class="prototype-note">La prueba crea o actualiza el tipo <strong>FORM_DevTest</strong> en el proyecto activo.</p>
+      <button id="apply-button" class="primary-button" type="submit">
+        <span>Aplicar y colocar</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+      </button>
+    </form>
+
+    <button class="update-button" type="button" disabled title="La biblioteca central todavía no está conectada">
+      Actualizar familia <span>Biblioteca no conectada</span>
+    </button>
+
+    <section class="status-card" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <p id="status">Introduce los valores y aplica la configuración para probarlos en Revit.</p>
+    </section>
+    <footer><span>FORM BIM · BORRADOR DE PRUEBA</span><span>Revit 2024</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,42 +1,48 @@
-# FORM for Revit — prototype 0.1
+# FORM for Revit — v0.2.1 test draft
 
-A starter Revit add-in for Revit 2024, 2025 and 2026. It creates a FORM ribbon tab and a command that loads a local `.rfa` family into the active project, then starts Revit's interactive placement mode.
+FORM v0.2 adds a dockable right-side configurator panel hosted in Microsoft WebView2. The HTML, CSS and JavaScript live together in `frontend/`; Revit builds package those same files with each add-in build. A browser application can serve this directory as its static frontend.
+
+The ribbon button is **Configurador de familias**. In Revit, it opens the panel. The panel's **Seleccionar familia** action opens the existing local RFA picker, loads the family into the active project, and enters Revit placement mode. Multiple placements remain available until Esc.
 
 ## Compatibility
 
-- Revit 2024: .NET Framework 4.8
+- Revit 2024: .NET Framework 4.8 (`net48`)
 - Revit 2025: .NET 8 (`net8.0-windows`)
-- Revit 2026: .NET 8 (`net8.0-windows`)
+- Revit 2026 through 2026.4: .NET 8 (`net8.0-windows`)
+- Revit 2026.5: .NET 10 (`net10.0-windows`), built from `FORM.Revit2026.Net10.csproj`
 
-Revit 2025 and 2026 use distinct Revit API assemblies, so compile a separate DLL against each installed Revit version. Revit 2026.5 may require a .NET 10 add-in build; check the exact Revit point release before deployment. This starter targets the standard Revit 2026 .NET 8 API.
+The add-in references `RevitAPI.dll` and `RevitAPIUI.dll` from each installed Revit folder. Those Autodesk assemblies are not copied to the plugin directory. Build separately against each installed Revit version.
 
-## Requirements on Windows
+## Requirements
 
-- Revit 2024, 2025 and/or 2026 installed.
-- Visual Studio 2022 with **.NET desktop development** workload, or the matching .NET SDKs.
-- .NET Framework 4.8 Developer Pack / targeting pack to build the Revit 2024 project.
-- .NET 8 SDK to build the Revit 2025/2026 projects.
+- Windows and Revit 2024, 2025 and/or 2026.
+- Visual Studio 2022 with the .NET desktop development workload, or matching .NET SDKs.
+- .NET Framework 4.8 Developer Pack for Revit 2024.
+- .NET 8 SDK for Revit 2025 and standard Revit 2026.
+- .NET 10 SDK for Revit 2026.5.
+- Microsoft Edge WebView2 Evergreen Runtime. The add-in uses the Microsoft WebView2 SDK package and expects the Runtime to be present on the workstation.
 
 ## Build
 
-1. Extract the ZIP to a normal folder, e.g. `C:\\Dev\\FORM-Revit-Addin`.
-2. Open PowerShell in that folder.
-3. Run:
+From the repository folder:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\scripts\Build-All.ps1
 ```
 
-The script detects the default Autodesk installation paths and builds only versions found. Output DLLs are written to `artifacts\\Revit2024`, `artifacts\\Revit2025`, and `artifacts\\Revit2026`.
+The script checks the standard Autodesk installation folders and skips versions whose Revit API assemblies are missing. It detects Revit 2026.5 from `Revit.exe` and builds its .NET 10 project. Outputs are written to `artifacts\Revit2024`, `artifacts\Revit2025`, `artifacts\Revit2026`, or `artifacts\Revit2026-Net10`.
 
-If Revit is installed in a custom folder, build each project manually:
+To build a specific release from a custom installation folder:
 
 ```powershell
-dotnet build .\src\FORM.Revit2024\FORM.Revit2024.csproj -c Release -p:RevitInstallDir="D:\\Autodesk\\Revit 2024"
-dotnet build .\src\FORM.Revit2025\FORM.Revit2025.csproj -c Release -p:RevitInstallDir="D:\\Autodesk\\Revit 2025"
-dotnet build .\src\FORM.Revit2026\FORM.Revit2026.csproj -c Release -p:RevitInstallDir="D:\\Autodesk\\Revit 2026"
+dotnet build .\src\FORM.Revit2024\FORM.Revit2024.csproj -c Release -p:RevitInstallDir="D:\Autodesk\Revit 2024"
+dotnet build .\src\FORM.Revit2025\FORM.Revit2025.csproj -c Release -p:RevitInstallDir="D:\Autodesk\Revit 2025"
+dotnet build .\src\FORM.Revit2026\FORM.Revit2026.csproj -c Release -p:RevitInstallDir="D:\Autodesk\Revit 2026"
+dotnet build .\src\FORM.Revit2026\FORM.Revit2026.Net10.csproj -c Release -p:RevitInstallDir="D:\Autodesk\Revit 2026"
 ```
+
+Only build the .NET 10 project for Revit 2026.5. Both 2026 projects share the Revit 2026 API directory but produce separate artifact folders.
 
 ## Install for your Windows user
 
@@ -48,16 +54,13 @@ Close Revit first. After building, run one command for each installed version:
 .\scripts\Install-CurrentUser.ps1 -Version 2026
 ```
 
-The installer copies the matching DLL to `%APPDATA%\\Autodesk\\Revit\\Addins\\<version>\\FORM` and writes `FORM.addin` in that version's Addins folder. Restart Revit. You should see a **FORM** tab with an **Insert BIM Family** button.
+The installer copies the add-in build output, WebView2 SDK assemblies, and the shared frontend into `%APPDATA%\Autodesk\Revit\Addins\<version>\FORM`, then writes `FORM.addin` in that version's Addins folder. Restart Revit. The add-in panel opens when you select **FORM > Configurador de familias**.
 
-## Test
+## Revit API boundary
 
-1. Open a project in Revit.
-2. Select the FORM tab > Insert BIM Family.
-3. Choose a local `.rfa` file.
-4. Revit loads the family and asks you to place an instance. Click in the model or press Esc to cancel placement.
+WebView2 sends the `insert-family` action through `CoreWebView2.WebMessageReceived`. The handler raises a Revit `ExternalEvent`; all Revit document and family operations run inside that API callback. The frontend itself does not call Autodesk APIs.
 
-Use a disposable test project first. This prototype loads the first available family type; it does not yet show a product browser, authenticate users, call the FORM web API, or download from cloud storage.
+The docked pane requests 400 px width and sets a 400 px minimum. Revit exposes a minimum width for docked panes and persists a user's later layout, so the exact first-session width should be verified in each supported Revit release and display scaling setup.
 
 ## Uninstall
 
@@ -66,9 +69,3 @@ Use a disposable test project first. This prototype loads the first available fa
 .\scripts\Uninstall-CurrentUser.ps1 -Version 2025
 .\scripts\Uninstall-CurrentUser.ps1 -Version 2026
 ```
-
-## Important implementation notes
-
-- The code uses Autodesk's Revit API and Windows file picker. The API assemblies are referenced from the installed Revit folder and are not copied into the add-in output.
-- The first prototype is intentionally local-file based. Cloud authentication, signed download URLs, manufacturer permissions, versioning, and audit logs are future work.
-- Revit API calls must run in a valid Revit API context. Do not call Revit API objects from background threads or directly from web callbacks.
