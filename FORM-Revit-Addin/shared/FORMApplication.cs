@@ -29,6 +29,11 @@ namespace FORM.Revit
                 button.LongDescription = "Browse the FORM interface and insert a Revit family into the active project.";
             }
 
+            PushButton editButton = panel.AddItem(new PushButtonData(
+                "FORM_EditObject", "Modificar\nobjeto", assemblyPath, "FORM.Revit.EditObjectCommand")) as PushButton;
+            if (editButton != null)
+                editButton.ToolTip = "Abre el configurador con los valores del módulo seleccionado.";
+
             FORMExternalEventHandler handler = new FORMExternalEventHandler();
             FORMConfiguratorPane pane = new FORMConfiguratorPane();
             handler.Pane = pane;
@@ -36,7 +41,14 @@ namespace FORM.Revit
             pane.ExternalEvent = externalEvent;
             application.RegisterDockablePane(PaneId, "Configurador de familias", pane);
             FORMConfiguratorPane.SetSharedInstances(pane, handler, externalEvent);
-            return Result.Succeeded;
+            // Go back to the start page when the panel is closed, not when it opens: "Modificar objeto"
+            // sends the values of the object before showing the panel.
+            application.DockableFrameVisibilityChanged += (sender, e) =>
+            {
+                if (!e.DockableFrameShown && e.PaneId.Guid == PaneId.Guid) pane.ReportStatus("home");
+            };
+            // Each project can have a different version of the family.
+            application.ViewActivated += (sender, e) => handler.ReportUpdateState(e.Document);            return Result.Succeeded;
         }
 
         public Result OnShutdown(UIControlledApplication application)
