@@ -27,6 +27,7 @@
       <Private>false</Private>
     </Reference>
     <Content Include="..\..\form.config.json" Link="form.config.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\..\icons\*.png" LogicalName="FORM.Icons.%(Filename)%(Extension)" />
     <Compile Include="..\..\shared\*.cs" Link="%(Filename)%(Extension)" />
     <Content Include="..\..\frontend\**\*" Link="frontend-$(FileVersion)\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

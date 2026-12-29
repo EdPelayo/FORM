@@ -300,7 +300,6 @@
       else if (message.indexOf("update-state|") === 0) showUpdateState(message.split("|"));
       else finish(message);
     });
-    getHost().postMessage("ready");
     checkUpdate();
   }
 }());

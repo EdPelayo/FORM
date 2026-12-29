@@ -140,7 +140,7 @@ namespace FORM.Revit
             editUniqueId = instance.UniqueId;
             FamilySymbol type = instance.Symbol;
             if (Pane != null)
-                Pane.ShowEditor(string.Join("|", "edit",
+                Pane.ReportStatus(string.Join("|", "edit",
                     ReadMeters(type, "FA_Height_m"), ReadMeters(type, "FA_Length_m"), ReadMeters(type, "FA_Width_m"),
                     ReadYesNo(type, "FA_Door_Left"), ReadYesNo(type, "FA_Door_Rigth"), type.Name));
         }

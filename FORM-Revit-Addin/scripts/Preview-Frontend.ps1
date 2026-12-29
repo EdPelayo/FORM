@@ -33,7 +33,6 @@ $simulator = @'
     addEventListener: function (name, listener) { listeners.push(listener); },
     postMessage: function (message) {
       const parts = message.split("|");
-      if (parts[0] === "ready") return;
       if (parts[0] === "check-update") { reply(updateState(), 300); return; }
       reply("Procesando la solicitud en Revit\u2026", 100);
       if (parts[0] === "configure") reply("Colocaci\u00f3n finalizada con el tipo " + typeName(parts) + ". (Simulado)", 1200);

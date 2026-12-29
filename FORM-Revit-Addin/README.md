@@ -20,7 +20,7 @@ Files are stored as `<category>/<family>/<version>/<family>.rfa`, using the 011h
 
 ## Modify a placed module
 
-Select a module and use **Modificar objeto** in the ribbon or **Modificar** in the panel; without a selection, FORM asks for one. The panel opens with its values, and **Actualizar** moves only that object to the type for the new values. Modules nested in another family cannot be edited this way.
+Select a module and use **Modificar** in the panel; without a selection, FORM asks for one. The panel opens with its values, and **Actualizar** moves only that object to the type for the new values. Modules nested in another family cannot be edited this way.
 
 ## Family types
 
