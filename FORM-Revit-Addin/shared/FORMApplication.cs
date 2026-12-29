@@ -1,6 +1,9 @@
 using Autodesk.Revit.UI;
 using System;
+using System.IO;
 using System.Reflection;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace FORM.Revit
 {
@@ -25,14 +28,11 @@ namespace FORM.Revit
             PushButton button = panel.AddItem(buttonData) as PushButton;
             if (button != null)
             {
+                button.LargeImage = LoadIcon("configurador-32.png");
+                button.Image = LoadIcon("configurador-16.png");
                 button.ToolTip = "Open the FORM family configurator.";
                 button.LongDescription = "Browse the FORM interface and insert a Revit family into the active project.";
             }
-
-            PushButton editButton = panel.AddItem(new PushButtonData(
-                "FORM_EditObject", "Modificar\nobjeto", assemblyPath, "FORM.Revit.EditObjectCommand")) as PushButton;
-            if (editButton != null)
-                editButton.ToolTip = "Abre el configurador con los valores del módulo seleccionado.";
 
             FORMExternalEventHandler handler = new FORMExternalEventHandler();
             FORMConfiguratorPane pane = new FORMConfiguratorPane();
@@ -41,8 +41,7 @@ namespace FORM.Revit
             pane.ExternalEvent = externalEvent;
             application.RegisterDockablePane(PaneId, "Configurador de familias", pane);
             FORMConfiguratorPane.SetSharedInstances(pane, handler, externalEvent);
-            // Go back to the start page when the panel is closed, not when it opens: "Modificar objeto"
-            // sends the values of the object before showing the panel.
+            // The panel always opens on the start page, so it goes back there when it is closed.
             application.DockableFrameVisibilityChanged += (sender, e) =>
             {
                 if (!e.DockableFrameShown && e.PaneId.Guid == PaneId.Guid) pane.ReportStatus("home");
@@ -55,6 +54,14 @@ namespace FORM.Revit
         {
             FORMConfiguratorPane.ClearSharedInstances();
             return Result.Succeeded;
+        }
+
+        // The icons are inside the assembly; see scripts/Build-Icons.ps1.
+        private static ImageSource LoadIcon(string name)
+        {
+            using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("FORM.Icons." + name))
+                return stream == null ? null
+                    : BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
         }
 
         internal static DockablePaneId ConfiguratorPaneId { get { return PaneId; } }

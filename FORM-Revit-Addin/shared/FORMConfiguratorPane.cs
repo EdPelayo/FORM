@@ -17,8 +17,7 @@ namespace FORM.Revit
         private static ExternalEvent sharedExternalEvent;
         private readonly WebView2 webView;
         private bool webViewReady;
-        private bool pageReady;
-        private string pendingEditor;
+
 
         public FORMConfiguratorPane()
         {
@@ -38,8 +37,6 @@ namespace FORM.Revit
             sharedHandler = handler;
             sharedExternalEvent = externalEvent;
         }
-
-        internal static FORMExternalEventHandler SharedHandler { get { return sharedHandler; } }
 
         internal static void ClearSharedInstances()
         {
@@ -94,13 +91,6 @@ namespace FORM.Revit
             string message;
             try { message = e.TryGetWebMessageAsString(); }
             catch { return; }
-
-            if (string.Equals(message, "ready", StringComparison.Ordinal))
-            {
-                pageReady = true;
-                if (pendingEditor != null) ShowEditor(pendingEditor);
-                return;
-            }
 
             if (sharedHandler == null || sharedExternalEvent == null) return;
 
@@ -197,18 +187,6 @@ namespace FORM.Revit
                 if (pending.Kind != PendingRequestKind.Configure) throw;
                 pending.LibraryError = ex.Message;
             }
-        }
-
-        // The panel may still be loading when it is opened from the ribbon, so the values wait until it is ready.
-        internal void ShowEditor(string message)
-        {
-            if (!pageReady || webView.CoreWebView2 == null)
-            {
-                pendingEditor = message;
-                return;
-            }
-            pendingEditor = null;
-            webView.CoreWebView2.PostWebMessageAsString(message);
         }
 
         internal void ReportStatus(string status)
