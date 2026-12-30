@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Keeps the local folder, which includes the Windows user name, out of the shared assemblies. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/form/</PathMap>
+  </PropertyGroup>
+</Project>

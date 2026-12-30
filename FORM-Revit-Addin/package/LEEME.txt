@@ -1,0 +1,43 @@
+﻿FORM - Configurador de familias para Revit
+Versión {VERSION} (piloto)
+
+QUÉ HACE
+Coloca el módulo de cocina CWK_Kitchen_Module_RVT24 con las medidas y la puerta
+que elijas. También cambia módulos ya colocados.
+
+QUÉ NECESITAS
+- Revit 2024 o Revit 2026.5 (o una actualización posterior de Revit 2026).
+- Conexión a internet la primera vez, para descargar la familia.
+- No necesitas permisos de administrador.
+
+INSTALAR
+1. Extrae el ZIP: clic derecho > Extraer todo.
+2. Cierra Revit.
+3. Abre Instalar.cmd con doble clic.
+   Windows puede avisar de que el archivo no tiene firma. Continúa solo si has
+   recibido el ZIP directamente de la persona responsable de FORM.
+4. Abre Revit. Si pregunta por FORM, elige "Cargar siempre".
+Para poner una versión nueva, repite los mismos pasos.
+
+COLOCAR UN MÓDULO
+1. En la pestaña FORM, pulsa "Configurador de familias".
+2. Abre "Módulo de cocina", elige medidas (en mm) y puerta.
+3. Pulsa "Aplicar y colocar" y haz clic en el modelo. Esc para terminar.
+
+CAMBIAR UN MÓDULO
+1. En "Módulo de cocina", pulsa "Modificar" y selecciona el módulo.
+2. Cambia los valores y pulsa "Actualizar". Solo cambia ese módulo.
+
+ES UN PILOTO
+- Pruébalo primero en un proyecto que no sea de producción.
+- Solo está disponible el módulo de cocina. Las demás tarjetas son ejemplos.
+- Si "Actualización disponible" se pone naranja, hay una versión nueva de la
+  familia. Al actualizar se pierden los cambios hechos a la familia en ese
+  proyecto.
+
+SI ALGO FALLA
+Envía a la persona responsable de FORM una captura con el mensaje de la parte
+inferior del panel, tu versión de Revit y qué estabas haciendo.
+
+DESINSTALAR
+Cierra Revit y abre Desinstalar.cmd. Los módulos colocados no se borran.

@@ -1,6 +1,6 @@
-# FORM for Revit — v0.2.1 test draft
+# FORM for Revit — v0.3.0 pilot
 
-FORM v0.2 adds a dockable right-side configurator panel hosted in Microsoft WebView2. The HTML, CSS and JavaScript live together in `frontend/`; Revit builds package those same files with each add-in build. A browser application can serve this directory as its static frontend.
+FORM has a dockable right-side configurator panel hosted in Microsoft WebView2. The HTML, CSS and JavaScript live together in `frontend/`; Revit builds package those same files with each add-in build. A browser application can serve this directory as its static frontend.
 
 The ribbon button is **Configurador de familias**. In Revit, it opens the panel. The panel's **Aplicar y colocar** action downloads the published family if the active project does not have it yet, loads it, and enters Revit placement mode. Multiple placements remain available until Esc.
 
@@ -73,6 +73,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Preview-Frontend.ps1
 ```
 
 Open http://localhost:8741/. Revit's answers are simulated and the page reloads when a file in `frontend/` changes.
+
+## Package to share
+
+```powershell
+.\scripts\Build-Package.ps1
+```
+
+Creates `artifacts\package\FORM.zip` with an installer that runs with a double click, an uninstaller and instructions in Spanish (texts in `package/`). It covers Revit 2024 and Revit 2026.5 or later. Increase the version in the four `.csproj` files before sharing a new package. Attach the ZIP to a GitHub release with that version as its tag (`v0.3.0`); https://github.com/EdPelayo/FORM/releases/latest/download/FORM.zip always downloads the latest release.
 
 ## Install for your Windows user
 
